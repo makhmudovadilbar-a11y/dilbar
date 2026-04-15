@@ -1,0 +1,626 @@
+
+<!-- saved from url=(0047)file:///C:/Users/User/Downloads/davomat_v5.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{padding:1rem 0;font-family:var(--font-sans)}
+h2{font-size:18px;font-weight:500;color:var(--color-text-primary);margin-bottom:1.25rem}
+.tabs{display:flex;gap:4px;margin-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.tab{padding:8px 16px;font-size:14px;cursor:pointer;border:none;background:none;color:var(--color-text-secondary);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.active{color:#185FA5;border-bottom-color:#185FA5;font-weight:500}
+.panel{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:1rem}
+.panel h3{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:1rem}
+label{font-size:13px;color:var(--color-text-secondary);display:block;margin-bottom:4px}
+input[type=text],input[type=date],select{height:36px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);padding:0 10px;font-size:14px}
+input[type=time]{height:32px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);padding:0 8px;font-size:13px}
+button{height:36px;padding:0 16px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;color:var(--color-text-primary);font-size:14px;cursor:pointer}
+button:hover{background:var(--color-background-secondary)}
+button:active{transform:scale(0.98)}
+button.primary{background:#185FA5;color:#fff;border-color:#185FA5}
+button.primary:hover{background:#0C447C}
+button.green{background:#3B6D11;color:#fff;border-color:#3B6D11}
+button.green:hover{background:#27500A}
+button.red-btn{background:#A32D2D;color:#fff;border-color:#A32D2D}
+button.red-btn:hover{background:#791F1F}
+button.sm{height:28px;padding:0 10px;font-size:12px}
+button.danger{color:#A32D2D;border-color:#A32D2D}
+button.danger:hover{background:#FCEBEB}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--color-text-secondary);font-weight:500;padding:6px 8px;border-bottom:0.5px solid var(--color-border-tertiary)}
+td{padding:8px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.badge{display:inline-block;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:500}
+.badge.vaqt{background:#EAF3DE;color:#3B6D11}
+.badge.ozgina{background:#FAEEDA;color:#854F0B}
+.badge.kech{background:#FCEBEB;color:#A32D2D}
+.badge.yoq{background:#F1EFE8;color:#5F5E5A}
+.badge.ish{background:#E6F1FB;color:#185FA5}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1rem}
+.stat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.75rem 1rem}
+.stat .num{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.stat .lbl{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.empty{text-align:center;color:var(--color-text-secondary);padding:2rem;font-size:14px}
+.worker-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:0.5px solid var(--color-border-tertiary);gap:8px}
+.worker-row:last-child{border-bottom:none}
+.worker-info{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.worker-sub{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.btn-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.time-lbl{font-size:12px;color:var(--color-text-secondary)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:8px}
+.msg{font-size:13px;min-height:18px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:20px;padding:4px 12px;font-size:13px;margin:4px}
+.chip button{border:none;background:none;color:var(--color-text-secondary);cursor:pointer;padding:0;height:auto;font-size:16px;line-height:1}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:1rem;font-size:12px;align-items:center}
+.legend-item{display:flex;align-items:center;gap:5px}
+.dot{width:10px;height:10px;border-radius:50%}
+/* inline edit */
+.edit-box{display:inline-flex;align-items:center;gap:4px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:2px 6px}
+.edit-box input[type=time]{border:none;background:transparent;height:26px;padding:0;font-size:13px;color:var(--color-text-primary)}
+.edit-box button{height:24px;padding:0 8px;font-size:11px;border-radius:4px}
+.clickable-time{cursor:pointer;border-bottom:1px dashed var(--color-border-secondary);font-size:13px;color:var(--color-text-primary);padding:1px 2px}
+.clickable-time:hover{color:#185FA5;border-color:#185FA5}
+</style>
+
+</head><body><div class="wrap">
+  <h2>Xodimlar davomati</h2>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab(&#39;bugun&#39;)">Bugun</button>
+    <button class="tab" onclick="showTab(&#39;jurnal&#39;)">Jurnal</button>
+    <button class="tab" onclick="showTab(&#39;xodimlar&#39;)">Xodimlar</button>
+    <button class="tab" onclick="showTab(&#39;sozlama&#39;)">Sozlama</button>
+  </div>
+
+  <!-- BUGUN -->
+  <div id="tab-bugun" style="display: block;">
+    <div class="panel" style="background:var(--color-background-secondary);border:none;padding:.75rem 1.25rem">
+      <div style="font-size:13px;color:var(--color-text-secondary)">Bugungi sana</div>
+      <div style="font-size:18px;font-weight:500;color:var(--color-text-primary)" id="todayLabel">Shanba, 11.04.2026</div>
+    </div>
+    <div class="legend" id="legend">
+    <span class="legend-item"><span class="dot" style="background:#3B6D11"></span> Vaqtida (10:00 gacha)</span>
+    <span class="legend-item"><span class="dot" style="background:#BA7517"></span> Ozgina kech (10:00–10:10)</span>
+    <span class="legend-item"><span class="dot" style="background:#A32D2D"></span> Kech (10:10 dan keyin)</span></div>
+    <div class="panel">
+      <h3>Xodimlar holati</h3>
+      <div id="today-list"><div class="worker-row">
+      <div><div class="worker-info">Кузиев Фаррух Бахридинович</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903216031)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903216031)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Усманов Сардор Шухратович</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903222353)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903222353)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Тухтаев Санжар Нодирович</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903226839)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903226839)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Турманова Минайхан Арисланбай Кизи</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903231159)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903231159)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Олимова Шодиябегим Бехзод кизи</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903236447)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903236447)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Алимова Эъзоза Ахмадали кизи</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903240755)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903240755)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Ковачаев Марат Тимурович</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903248910)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903248910)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Уралова Зарифа Комиловна</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903253590)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903253590)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Холбойзода Нурбек Бурибой угли</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903257750)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903257750)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Махмудов Нодирбек Бурибой угли</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903262880)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903262880)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Мажидова Юлдузхон Улугбековна</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903268006)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903268006)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Илхомова Гулмира Шерзод Кизи</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903272837)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903272837)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Досанова Рухсора Бобир кизи</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903277064)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903277064)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Кучаров Актам Акром угли</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903281663)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903281663)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Маликов Азизжон Алишер угли</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903286373)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903286373)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Абдурахмонов Акмал Бахромович</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903291165)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903291165)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Кориев Темур Нозимжон угли</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903304569)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903304569)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Каримов Санжар Гуломджонович</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903309495)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903309495)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Тогаева Лобар Улашовна</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903315448)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903315448)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Улмасов Ахмаджон Акмалович</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903321193)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903321193)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Нурматова Холида Давлатова</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903326921)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903326921)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Абдулхаев Сардор Бахтиержон Огли</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903331730)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903331730)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Аллашукурова Диана Рустамовна</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903336130)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903336130)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Жумаева Сабина Камиловна</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903341777)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903341777)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Миркосимова Юлдуз Абдуганиевна</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903348209)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903348209)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Амирова Динара Шамилевна</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903353001)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903353001)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Махмудова Дильбар Алишер кизи</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903359939)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903359939)">✗ Kelmadi</button></div>
+    </div><div class="worker-row">
+      <div><div class="worker-info">Усмонова Зебунисо Комилжон кизи</div><div class="worker-sub"></div></div>
+      <div class="btn-row"><button class="green sm" onclick="markArrive(1775903366401)">✓ Keldi</button><button class="sm danger" onclick="markAbsent(1775903366401)">✗ Kelmadi</button></div>
+    </div></div>
+    </div>
+  </div>
+
+  <!-- JURNAL -->
+  <div id="tab-jurnal" style="display: none;">
+    <div class="panel">
+      <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:1rem">
+        <div><label>Sana</label><input type="date" id="filterDate" onchange="renderJurnal()" style="width:150px"></div>
+        <div><label>Xodim</label>
+          <select id="filterWorker" onchange="renderJurnal()" style="width:160px;height:36px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);padding:0 10px;font-size:14px"><option value="">Barchasi</option><option value="1775903216031">Кузиев Фаррух Бахридинович</option><option value="1775903222353">Усманов Сардор Шухратович</option><option value="1775903226839">Тухтаев Санжар Нодирович</option><option value="1775903231159">Турманова Минайхан Арисланбай Кизи</option><option value="1775903236447">Олимова Шодиябегим Бехзод кизи</option><option value="1775903240755">Алимова Эъзоза Ахмадали кизи</option><option value="1775903248910">Ковачаев Марат Тимурович</option><option value="1775903253590">Уралова Зарифа Комиловна</option><option value="1775903257750">Холбойзода Нурбек Бурибой угли</option><option value="1775903262880">Махмудов Нодирбек Бурибой угли</option><option value="1775903268006">Мажидова Юлдузхон Улугбековна</option><option value="1775903272837">Илхомова Гулмира Шерзод Кизи</option><option value="1775903277064">Досанова Рухсора Бобир кизи</option><option value="1775903281663">Кучаров Актам Акром угли</option><option value="1775903286373">Маликов Азизжон Алишер угли</option><option value="1775903291165">Абдурахмонов Акмал Бахромович</option><option value="1775903304569">Кориев Темур Нозимжон угли</option><option value="1775903309495">Каримов Санжар Гуломджонович</option><option value="1775903315448">Тогаева Лобар Улашовна</option><option value="1775903321193">Улмасов Ахмаджон Акмалович</option><option value="1775903326921">Нурматова Холида Давлатова</option><option value="1775903331730">Абдулхаев Сардор Бахтиержон Огли</option><option value="1775903336130">Аллашукурова Диана Рустамовна</option><option value="1775903341777">Жумаева Сабина Камиловна</option><option value="1775903348209">Миркосимова Юлдуз Абдуганиевна</option><option value="1775903353001">Амирова Динара Шамилевна</option><option value="1775903359939">Махмудова Дильбар Алишер кизи</option><option value="1775903366401">Усмонова Зебунисо Комилжон кизи</option></select>
+        </div>
+        <button onclick="exportCSV()">↓ CSV</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="num" id="s1">0</div><div class="lbl">Jami</div></div>
+        <div class="stat"><div class="num" id="s2" style="color:#3B6D11">0</div><div class="lbl">Vaqtida</div></div>
+        <div class="stat"><div class="num" id="s3" style="color:#BA7517">0</div><div class="lbl">Ozgina kech</div></div>
+        <div class="stat"><div class="num" id="s4" style="color:#A32D2D">0</div><div class="lbl">Kech</div></div>
+      </div>
+      <table>
+        <thead><tr><th>#</th><th>Xodim</th><th>Sana</th><th>Keldi</th><th>Ketdi</th><th>Holat</th><th>Soat</th><th></th></tr></thead>
+        <tbody id="jtbody"></tbody>
+      </table>
+      <div id="jempty" class="empty" style="display: block;">Yozuv topilmadi.</div>
+    </div>
+  </div>
+
+  <!-- XODIMLAR -->
+  <div id="tab-xodimlar" style="display: none;">
+    <div class="panel">
+      <h3>Yangi xodim</h3>
+      <div class="row">
+        <div><label>Ism Familiya</label><input type="text" id="wName" placeholder="Ali Karimov" style="width:180px"></div>
+        <div><label>Lavozim</label><input type="text" id="wRole" placeholder="Kassir" style="width:140px"></div>
+        <div style="display:flex;align-items:flex-end"><button class="primary" onclick="addWorker()">+ Qo'shish</button></div>
+      </div>
+      <div class="msg" id="wmsg" style="color: rgb(59, 109, 17);"></div>
+    </div>
+    <div class="panel">
+      <h3>Xodimlar ro'yxati</h3>
+      <div id="wlist">
+    <span class="chip">
+      <span style="font-weight:500">Кузиев Фаррух Бахридинович</span>
+      
+      <button onclick="deleteWorker(1775903216031)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Усманов Сардор Шухратович</span>
+      
+      <button onclick="deleteWorker(1775903222353)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Тухтаев Санжар Нодирович</span>
+      
+      <button onclick="deleteWorker(1775903226839)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Турманова Минайхан Арисланбай Кизи</span>
+      
+      <button onclick="deleteWorker(1775903231159)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Олимова Шодиябегим Бехзод кизи</span>
+      
+      <button onclick="deleteWorker(1775903236447)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Алимова Эъзоза Ахмадали кизи</span>
+      
+      <button onclick="deleteWorker(1775903240755)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Ковачаев Марат Тимурович</span>
+      
+      <button onclick="deleteWorker(1775903248910)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Уралова Зарифа Комиловна</span>
+      
+      <button onclick="deleteWorker(1775903253590)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Холбойзода Нурбек Бурибой угли</span>
+      
+      <button onclick="deleteWorker(1775903257750)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Махмудов Нодирбек Бурибой угли</span>
+      
+      <button onclick="deleteWorker(1775903262880)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Мажидова Юлдузхон Улугбековна</span>
+      
+      <button onclick="deleteWorker(1775903268006)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Илхомова Гулмира Шерзод Кизи</span>
+      
+      <button onclick="deleteWorker(1775903272837)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Досанова Рухсора Бобир кизи</span>
+      
+      <button onclick="deleteWorker(1775903277064)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Кучаров Актам Акром угли</span>
+      
+      <button onclick="deleteWorker(1775903281663)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Маликов Азизжон Алишер угли</span>
+      
+      <button onclick="deleteWorker(1775903286373)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Абдурахмонов Акмал Бахромович</span>
+      
+      <button onclick="deleteWorker(1775903291165)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Кориев Темур Нозимжон угли</span>
+      
+      <button onclick="deleteWorker(1775903304569)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Каримов Санжар Гуломджонович</span>
+      
+      <button onclick="deleteWorker(1775903309495)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Тогаева Лобар Улашовна</span>
+      
+      <button onclick="deleteWorker(1775903315448)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Улмасов Ахмаджон Акмалович</span>
+      
+      <button onclick="deleteWorker(1775903321193)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Нурматова Холида Давлатова</span>
+      
+      <button onclick="deleteWorker(1775903326921)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Абдулхаев Сардор Бахтиержон Огли</span>
+      
+      <button onclick="deleteWorker(1775903331730)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Аллашукурова Диана Рустамовна</span>
+      
+      <button onclick="deleteWorker(1775903336130)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Жумаева Сабина Камиловна</span>
+      
+      <button onclick="deleteWorker(1775903341777)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Миркосимова Юлдуз Абдуганиевна</span>
+      
+      <button onclick="deleteWorker(1775903348209)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Амирова Динара Шамилевна</span>
+      
+      <button onclick="deleteWorker(1775903353001)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Махмудова Дильбар Алишер кизи</span>
+      
+      <button onclick="deleteWorker(1775903359939)">×</button>
+    </span>
+    <span class="chip">
+      <span style="font-weight:500">Усмонова Зебунисо Комилжон кизи</span>
+      
+      <button onclick="deleteWorker(1775903366401)">×</button>
+    </span></div>
+    </div>
+  </div>
+
+  <!-- SOZLAMA -->
+  <div id="tab-sozlama" style="display:none">
+    <div class="panel">
+      <h3>Ish vaqti sozlamasi</h3>
+      <div class="row">
+        <div><label>Ish boshlanish vaqti</label><input type="text" id="cfgStart" placeholder="10:00" style="width:100px"></div>
+        <div><label>Sariq chegara (+ daqiqa)</label><input type="text" id="cfgWarn" placeholder="10" style="width:80px"></div>
+        <div style="display:flex;align-items:flex-end"><button class="primary" onclick="saveConfig()">Saqlash</button></div>
+      </div>
+      <div class="msg" id="cmsg"></div>
+      <div id="cfg-preview" style="margin-top:1rem;padding:1rem;background:var(--color-background-secondary);border-radius:var(--border-radius-md);font-size:13px;color:var(--color-text-secondary)"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+let workers=JSON.parse(localStorage.getItem('dav5_workers')||'[]');
+let records=JSON.parse(localStorage.getItem('dav5_records')||'[]');
+let config=JSON.parse(localStorage.getItem('dav5_config')||'{"start":"10:00","warnMin":10}');
+
+function save(){
+  localStorage.setItem('dav5_workers',JSON.stringify(workers));
+  localStorage.setItem('dav5_records',JSON.stringify(records));
+  localStorage.setItem('dav5_config',JSON.stringify(config));
+}
+
+function todayStr(){return new Date().toISOString().slice(0,10);}
+function nowTime(){const d=new Date();return d.toTimeString().slice(0,5);}
+function fmtDate(s){if(!s)return '';const[y,m,d]=s.split('-');return d+'.'+m+'.'+y;}
+function toMins(t){if(!t)return 0;const[h,m]=t.split(':').map(Number);return h*60+m;}
+function calcH(a,d){
+  if(!a||!d)return '—';
+  const m=toMins(d)-toMins(a);
+  return m>0?(m/60).toFixed(1)+' soat':'—';
+}
+function getStatus(arrTime){
+  if(!arrTime)return 'yoq';
+  const arr=toMins(arrTime),start=toMins(config.start),warn=start+parseInt(config.warnMin||10);
+  if(arr<=start)return 'vaqt';
+  if(arr<=warn)return 'ozgina';
+  return 'kech';
+}
+function warnTimeStr(){
+  const w=toMins(config.start)+parseInt(config.warnMin||10);
+  return Math.floor(w/60).toString().padStart(2,'0')+':'+( w%60).toString().padStart(2,'0');
+}
+
+const days=['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'];
+const nowD=new Date();
+document.getElementById('todayLabel').textContent=days[nowD.getDay()]+', '+fmtDate(todayStr());
+document.getElementById('filterDate').value=todayStr();
+
+function updateLegend(){
+  document.getElementById('legend').innerHTML=`
+    <span class="legend-item"><span class="dot" style="background:#3B6D11"></span> Vaqtida (${config.start} gacha)</span>
+    <span class="legend-item"><span class="dot" style="background:#BA7517"></span> Ozgina kech (${config.start}–${warnTimeStr()})</span>
+    <span class="legend-item"><span class="dot" style="background:#A32D2D"></span> Kech (${warnTimeStr()} dan keyin)</span>`;
+}
+
+function showTab(name){
+  ['bugun','jurnal','xodimlar','sozlama'].forEach(t=>document.getElementById('tab-'+t).style.display=t===name?'block':'none');
+  document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('active',['bugun','jurnal','xodimlar','sozlama'][i]===name));
+  if(name==='bugun'){updateLegend();renderToday();}
+  if(name==='jurnal'){refreshFilter();renderJurnal();}
+  if(name==='xodimlar')renderWorkers();
+  if(name==='sozlama')renderConfig();
+}
+
+function getTodayRec(wid){return records.find(r=>r.wid===wid&&r.date===todayStr());}
+
+function markArrive(wid){
+  const time=nowTime(),status=getStatus(time);
+  let rec=getTodayRec(wid);
+  if(!rec){const w=workers.find(w=>w.id===wid);records.unshift({id:Date.now(),wid,name:w.name,date:todayStr(),arrTime:time,depTime:'',status});}
+  else{rec.arrTime=time;rec.status=status;}
+  save();renderToday();
+}
+function markDepart(wid){
+  let rec=getTodayRec(wid);if(!rec)return;
+  rec.depTime=nowTime();save();renderToday();
+}
+function markAbsent(wid){
+  let rec=getTodayRec(wid);
+  if(!rec){const w=workers.find(w=>w.id===wid);records.unshift({id:Date.now(),wid,name:w.name,date:todayStr(),arrTime:'',depTime:'',status:'yoq'});}
+  else{rec.status='yoq';rec.arrTime='';rec.depTime='';}
+  save();renderToday();
+}
+
+// Inline time editing
+let editingField=null; // {recId, field}
+
+function startEdit(recId,field){
+  editingField={recId,field};
+  renderToday();
+}
+function cancelEdit(){editingField=null;renderToday();}
+function saveEdit(recId,field){
+  const inp=document.getElementById('edit-input');
+  if(!inp)return;
+  const val=inp.value;
+  const rec=records.find(r=>r.id===recId);
+  if(rec&&val){
+    rec[field]=val;
+    if(field==='arrTime') rec.status=getStatus(val);
+  }
+  editingField=null;
+  save();renderToday();
+}
+
+function renderToday(){
+  updateLegend();
+  const el=document.getElementById('today-list');
+  if(!workers.length){el.innerHTML='<div class="empty">Xodimlar yo\'q. "Xodimlar" tabidan qo\'shing.</div>';return;}
+  const labels={vaqt:'Vaqtida',ozgina:'Ozgina kech',kech:'Kech',yoq:'Kelmagan',ish:'Ishda'};
+
+  el.innerHTML=workers.map(w=>{
+    const rec=getTodayRec(w.id);
+    let badge='',btns='',timeArea='';
+
+    function timeCell(val,field){
+      if(editingField&&editingField.recId===rec.id&&editingField.field===field){
+        return `<span class="edit-box">
+          <input type="time" id="edit-input" value="${val||''}" />
+          <button class="primary sm" onclick="saveEdit(${rec.id},'${field}')">✓</button>
+          <button class="sm" onclick="cancelEdit()">✗</button>
+        </span>`;
+      }
+      const display=val||'—';
+      if(rec){
+        return `<span class="clickable-time" onclick="startEdit(${rec.id},'${field}')" title="Bosib o'zgartiring">${display} ✎</span>`;
+      }
+      return `<span>${display}</span>`;
+    }
+
+    if(!rec){
+      btns=`<button class="green sm" onclick="markArrive(${w.id})">✓ Keldi</button><button class="sm danger" onclick="markAbsent(${w.id})">✗ Kelmadi</button>`;
+    } else if(rec.status==='yoq'){
+      badge=`<span class="badge yoq">Kelmagan</span>`;
+      btns=`<button class="sm" onclick="markArrive(${w.id})">Qayta belgilash</button>`;
+    } else if(rec.arrTime&&!rec.depTime){
+      badge=`<span class="badge ${rec.status}">${labels[rec.status]}</span><span class="badge ish">Ishda</span>`;
+      timeArea=timeCell(rec.arrTime,'arrTime');
+      btns=`${timeArea}<button class="red-btn sm" onclick="markDepart(${w.id})">⬛ Ketdi</button>`;
+    } else {
+      badge=`<span class="badge ${rec.status}">${labels[rec.status]}</span>`;
+      const arrCell=timeCell(rec.arrTime,'arrTime');
+      const depCell=timeCell(rec.depTime,'depTime');
+      btns=`${arrCell}<span class="time-lbl">→</span>${depCell}<span class="time-lbl" style="color:#185FA5">${calcH(rec.arrTime,rec.depTime)}</span>`;
+    }
+
+    return `<div class="worker-row">
+      <div><div class="worker-info">${w.name}</div><div class="worker-sub">${w.role||''}</div></div>
+      <div class="btn-row">${badge}${btns}</div>
+    </div>`;
+  }).join('');
+
+  // auto-focus edit input
+  const inp=document.getElementById('edit-input');
+  if(inp) inp.focus();
+}
+
+function addWorker(){
+  const name=document.getElementById('wName').value.trim();
+  const role=document.getElementById('wRole').value.trim();
+  const msg=document.getElementById('wmsg');
+  if(!name){msg.style.color='#A32D2D';msg.textContent='Ism kiritilmadi!';return;}
+  workers.push({id:Date.now(),name,role});
+  save();renderWorkers();
+  document.getElementById('wName').value='';
+  document.getElementById('wRole').value='';
+  msg.style.color='#3B6D11';msg.textContent=name+' qo\'shildi!';
+  setTimeout(()=>msg.textContent='',3000);
+}
+function deleteWorker(id){workers=workers.filter(w=>w.id!==id);save();renderWorkers();}
+function renderWorkers(){
+  const el=document.getElementById('wlist');
+  if(!workers.length){el.innerHTML='<div class="empty">Hali xodim yo\'q.</div>';return;}
+  el.innerHTML=workers.map(w=>`
+    <span class="chip">
+      <span style="font-weight:500">${w.name}</span>
+      ${w.role?`<span style="color:var(--color-text-secondary);font-size:12px">${w.role}</span>`:''}
+      <button onclick="deleteWorker(${w.id})">×</button>
+    </span>`).join('');
+}
+
+function refreshFilter(){
+  const fw=document.getElementById('filterWorker');
+  fw.innerHTML='<option value="">Barchasi</option>';
+  workers.forEach(w=>fw.innerHTML+=`<option value="${w.id}">${w.name}</option>`);
+}
+function renderJurnal(){
+  const fd=document.getElementById('filterDate').value;
+  const fw=document.getElementById('filterWorker').value;
+  let list=records;
+  if(fd)list=list.filter(r=>r.date===fd);
+  if(fw)list=list.filter(r=>r.wid===parseInt(fw));
+  document.getElementById('s1').textContent=list.length;
+  document.getElementById('s2').textContent=list.filter(r=>r.status==='vaqt').length;
+  document.getElementById('s3').textContent=list.filter(r=>r.status==='ozgina').length;
+  document.getElementById('s4').textContent=list.filter(r=>r.status==='kech').length;
+  const tbody=document.getElementById('jtbody'),empty=document.getElementById('jempty');
+  if(!list.length){tbody.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  const labels={vaqt:'Vaqtida',ozgina:'Ozgina kech',kech:'Kech',yoq:'Kelmagan',ish:'Ishda'};
+
+  tbody.innerHTML=list.map((r,i)=>{
+    const isEditArr=editingField&&editingField.recId===r.id&&editingField.field==='arrTime';
+    const isEditDep=editingField&&editingField.recId===r.id&&editingField.field==='depTime';
+    const arrCell=isEditArr
+      ?`<span class="edit-box"><input type="time" id="edit-input" value="${r.arrTime||''}" /><button class="primary sm" onclick="saveJEdit(${r.id},'arrTime')">✓</button><button class="sm" onclick="cancelEdit()">✗</button></span>`
+      :`<span class="clickable-time" onclick="startJEdit(${r.id},'arrTime')">${r.arrTime||'—'} ✎</span>`;
+    const depCell=isEditDep
+      ?`<span class="edit-box"><input type="time" id="edit-input" value="${r.depTime||''}" /><button class="primary sm" onclick="saveJEdit(${r.id},'depTime')">✓</button><button class="sm" onclick="cancelEdit()">✗</button></span>`
+      :`<span class="clickable-time" onclick="startJEdit(${r.id},'depTime')">${r.depTime||'—'} ✎</span>`;
+    return `<tr>
+      <td style="color:var(--color-text-secondary)">${i+1}</td>
+      <td style="font-weight:500">${r.name}</td>
+      <td>${fmtDate(r.date)}</td>
+      <td>${arrCell}</td>
+      <td>${depCell}</td>
+      <td><span class="badge ${r.status}">${labels[r.status]||r.status}</span></td>
+      <td>${calcH(r.arrTime,r.depTime)}</td>
+      <td><button class="sm danger" onclick="delRec(${r.id})">O'chirish</button></td>
+    </tr>`;
+  }).join('');
+
+  const inp=document.getElementById('edit-input');
+  if(inp)inp.focus();
+}
+
+function startJEdit(recId,field){editingField={recId,field};renderJurnal();}
+function saveJEdit(recId,field){
+  const inp=document.getElementById('edit-input');
+  if(!inp)return;
+  const rec=records.find(r=>r.id===recId);
+  if(rec&&inp.value){rec[field]=inp.value;if(field==='arrTime')rec.status=getStatus(inp.value);}
+  editingField=null;save();renderJurnal();
+}
+
+function delRec(id){records=records.filter(r=>r.id!==id);save();renderJurnal();}
+
+function exportCSV(){
+  if(!records.length)return;
+  const rows=[['Xodim','Sana','Keldi','Ketdi','Holat','Soat']];
+  records.forEach(r=>rows.push([r.name,r.date,r.arrTime||'',r.depTime||'',r.status,calcH(r.arrTime,r.depTime)]));
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(rows.map(r=>r.join(',')).join('\n'));
+  a.download='davomat.csv';a.click();
+}
+
+function renderConfig(){
+  document.getElementById('cfgStart').value=config.start||'10:00';
+  document.getElementById('cfgWarn').value=config.warnMin||10;
+  updateCfgPreview();
+}
+function updateCfgPreview(){
+  document.getElementById('cfg-preview').innerHTML=
+    `<b style="color:#3B6D11">${config.start} gacha</b> → Vaqtida &nbsp;|&nbsp; <b style="color:#BA7517">${config.start}–${warnTimeStr()}</b> → Sariq &nbsp;|&nbsp; <b style="color:#A32D2D">${warnTimeStr()} dan keyin</b> → Qizil`;
+}
+function saveConfig(){
+  const s=document.getElementById('cfgStart').value.trim();
+  const w=document.getElementById('cfgWarn').value.trim();
+  const msg=document.getElementById('cmsg');
+  if(!/^\d{1,2}:\d{2}$/.test(s)){msg.style.color='#A32D2D';msg.textContent='Vaqt noto\'g\'ri format (masalan: 10:00)';return;}
+  config={start:s,warnMin:parseInt(w)||10};
+  save();updateCfgPreview();
+  msg.style.color='#3B6D11';msg.textContent='Saqlandi!';
+  setTimeout(()=>msg.textContent='',3000);
+}
+
+updateLegend();
+renderToday();
+</script>
+</body></html>
